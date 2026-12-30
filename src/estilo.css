@@ -1,5 +1,7 @@
 @import '@fontsource/caprasimo/latin-400.css';
 @import '@fontsource-variable/rethink-sans/wght.css';
+/* Archivo (licencia OFL), recortada a las letras del logotipo de KiboCode. */
+@font-face { font-family: 'Archivo Kibo'; src: url('./archivo-kibocode.woff2') format('woff2'); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
 :root {
   --monte: #0c2b26; --hoja: #1d4d43; --bruma: #e4ece4; --claro: #f5f8f3; --linea: #bccdc1;
   --achiote: #b93a12; --maiz: #f4b942; --texto: #10241f; --suave: #45605a;
@@ -107,9 +109,20 @@ select:disabled { background: var(--bruma); }
 .llegar h2 { font-size: clamp(28px, 3vw, 38px); margin-bottom: 16px; }
 dl > div { display: flex; justify-content: space-between; gap: 20px; padding: 12px 0; border-bottom: 1px solid var(--linea); }
 dd { font-weight: 600; text-align: right; }
-.pie { background: var(--monte); color: #fff; padding: 48px var(--lado); display: grid; gap: 14px; justify-items: start; }
+.pie { position: relative; overflow: hidden; background: var(--monte); color: #fff; padding: 56px var(--lado) clamp(56px, 11vw, 150px); display: grid; gap: 14px; justify-items: start; }
+.pie > * { position: relative; }
 .pie p:not(.marca) { max-width: 60ch; }
-.pie > a { padding: 8px 0; font-weight: 600; }
+.al-panel { padding: 8px 0; font-weight: 600; }
+
+/* Firma y marca de agua de KiboCode, como en la web de Núcleo */
+.kc { font-family: 'Archivo Kibo', system-ui, sans-serif; font-weight: 600; font-stretch: 112%; letter-spacing: -.01em; }
+.kc i { font-style: normal; color: #a855f7; }
+.pie .agua { position: absolute; left: 50%; bottom: -.18em; transform: translateX(-50%); font-size: 17.5vw; font-weight: 800; letter-spacing: -.04em; line-height: 1; white-space: nowrap; background: linear-gradient(180deg, rgb(178 112 250 / .3), rgb(168 85 247 / .03) 85%); -webkit-background-clip: text; background-clip: text; color: transparent; pointer-events: none; user-select: none; }
+.firma { display: inline-flex; align-items: center; gap: 12px; margin-top: 18px; padding: 10px 20px 10px 10px; border-radius: 18px; background: var(--claro); color: #1d1d1f; text-decoration: none; }
+.firma:hover { background: #fff; }
+.firma > span { display: flex; flex-direction: column; line-height: 1.15; }
+.firma .kc { font-size: 20px; }
+@media (min-width: 861px) { .pie .firma { position: absolute; top: 56px; right: var(--lado); margin: 0; } .pie { padding-bottom: 15vw; } }
 dialog { border: 0; border-radius: 18px; padding: clamp(22px, 4vw, 36px); max-width: min(540px, calc(100vw - 32px)); color: var(--texto); background: var(--claro); }
 dialog::backdrop { background: rgb(8 28 25 / .72); }
 dialog h2 { font-size: 34px; margin-bottom: 10px; }
