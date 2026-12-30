@@ -2,76 +2,130 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Balcón del Yarumo · Demostración de KiboCode</title>
-  <meta name="description" content="Demostración de KiboCode: la web de un restaurante con cabañas, con carta, calendario y reservas.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Balcón del Yarumo · Restaurante y cabañas en la montaña</title>
+  <meta name="description" content="Cocina de montaña y tres cabañas sobre el valle. Mira la carta, recorre la finca en 3D y reserva. Demostración de KiboCode.">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#0c2b26">
+  <meta name="theme-color" content="#1e2a2a">
   <link rel="icon" href="/icono.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/src/estilo.css">
 </head>
-<body>
+<body class="web">
   <a class="salto" href="#contenido">Ir al contenido</a>
-  <p class="aviso">Negocio ficticio, creado por <a href="https://www.kibocode.lat">KiboCode</a> como demostración. Las reservas no son reales.</p>
-  <header class="cabeza">
-    <a class="marca" href="/">Balcón del Yarumo</a>
-    <nav aria-label="Principal"><a href="#carta">Carta</a><a href="#cabanas">Cabañas</a><a href="#llegar">Horario</a><a class="boton chico" href="#reservar">Reservar</a></nav>
+  <header class="cabeza" id="cabeza">
+    <a class="marca" href="#inicio">Balcón del Yarumo</a>
+    <nav aria-label="Principal"><a href="#carta">Carta</a><a href="#recorrido">Recorrido</a><a href="#cabanas">Cabañas</a><a href="#planes">Planes</a><a href="#llegar">Horario</a></nav>
+    <a class="boton chico" href="#reservar">Reservar</a>
+    <button class="abre-menu" type="button" id="abre-menu" aria-haspopup="dialog">Menú</button>
   </header>
+
   <main id="contenido">
-    <section class="portada">
-      <div id="paisaje"></div>
-      <div class="portada-texto">
-        <h1><span>Cena con vista.</span> <span>Quédate a dormir.</span></h1>
-        <p>Cocina de montaña y tres cabañas para despertar entre la neblina.</p>
-        <div class="acciones"><a class="boton" href="#reservar" data-ir="mesa">Reservar una mesa</a><a class="boton claro" href="#cabanas">Ver las cabañas</a></div>
+    <section class="portada" id="inicio" aria-labelledby="titulo">
+      <div class="escena">
+        <div class="cordillera" aria-hidden="true">
+          <img class="capa c0" src="/src/fotos/capa-0.webp" srcset="/src/fotos/capa-0-m.webp 1200w, /src/fotos/capa-0.webp 2000w" sizes="max(100vw, 160vh)" width="2000" height="2440" alt="" fetchpriority="high">
+        </div>
+        <h1 class="titular" id="titulo"><span class="t1">Balcón del</span> <span class="t2">Yarumo</span></h1>
+        <div class="cordillera" aria-hidden="true">
+          <img class="capa c1" src="/src/fotos/capa-1.webp" srcset="/src/fotos/capa-1-m.webp 1200w, /src/fotos/capa-1.webp 2000w" sizes="max(100vw, 160vh)" width="2000" height="670" alt="">
+          <div class="velo v1"></div>
+          <img class="capa c2" src="/src/fotos/capa-2.webp" srcset="/src/fotos/capa-2-m.webp 1200w, /src/fotos/capa-2.webp 2000w" sizes="max(100vw, 160vh)" width="2000" height="1113" alt="">
+          <div class="velo v2"></div>
+          <div class="sombra"></div>
+          <img class="capa c3" src="/src/fotos/capa-3.webp" srcset="/src/fotos/capa-3-m.webp 1200w, /src/fotos/capa-3.webp 2000w" sizes="max(100vw, 160vh)" width="2000" height="1080" alt="">
+        </div>
+        <div class="portada-pie">
+          <div><p>Cocina de montaña y tres cabañas para despertar entre la neblina.</p>
+            <div class="acciones"><a class="boton" href="#reservar" data-ir="mesa">Reservar una mesa</a><a class="boton claro" href="#cabanas">Ver las cabañas</a></div></div>
+          <p class="estado-hoy" id="estado-hoy"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="yarumo">
+      <p class="frase" id="frase">El yarumo guarda el lado plateado de la hoja y lo muestra cuando hay viento. Por eso, desde el balcón, el monte cambia de color varias veces al día.</p>
+    </section>
+
+    <section class="mirador" id="mirador" aria-label="La vista desde el balcón">
+      <div class="escena">
+        <img class="vista" src="/src/fotos/vista.webp" srcset="/src/fotos/vista-m.webp 1100w, /src/fotos/vista.webp 2200w" sizes="100vw" width="2200" height="1467" alt="Montañas cubiertas de bosque entre la neblina" loading="lazy">
+        <div class="velo v3" aria-hidden="true"></div>
+        <div class="marco" aria-hidden="true"><img src="/src/fotos/marco.webp" width="2200" height="1238" alt="" loading="lazy"></div>
+        <div class="mirador-texto"><h2>Esto es lo que se ve desde la mesa</h2><p>El balcón vuela sobre el valle. Pide la mesa del rincón si vienes a ver el atardecer.</p></div>
       </div>
     </section>
 
     <section class="carta" id="carta">
-      <div class="carta-intro"><h2>La carta</h2><p>Corta y de temporada. Si tienes una alergia, cuéntanos en la reserva.</p></div>
-      <div id="platos"></div>
+      <div class="carta-foto" aria-hidden="true"><div class="plato" id="plato"></div></div>
+      <div class="carta-lista">
+        <h2>La carta</h2>
+        <p class="entrada">Corta y de temporada. Si tienes una alergia, cuéntanos en la reserva.</p>
+        <div id="platos"></div>
+        <a class="boton oscuro" href="#reservar" data-ir="mesa">Reservar una mesa</a>
+      </div>
+    </section>
+
+    <section class="tour" id="recorrido" aria-label="Recorrido por la finca en 3D">
+      <div class="escena">
+        <div class="cielo alba"></div><div class="cielo dia"></div><div class="cielo tarde"></div><div class="cielo noche"></div>
+        <div class="respaldo" id="respaldo"></div>
+        <canvas id="finca" aria-hidden="true"></canvas>
+        <div class="etiquetas" id="etiquetas"></div>
+        <div class="paradas" id="paradas"></div>
+        <nav class="horas" id="horas" aria-label="Paradas del recorrido"></nav>
+        <p class="ayuda" aria-hidden="true">Arrastra para girar la maqueta</p>
+      </div>
     </section>
 
     <section class="cabanas" id="cabanas">
-      <h2>Tres cabañas sobre el valle</h2>
+      <div class="cabanas-titulo"><h2>Tres cabañas, ninguna igual</h2><p>Todas tienen balcón, agua caliente y desayuno. Lo demás cambia.</p></div>
       <div id="lista-cabanas"></div>
     </section>
 
+    <section class="planes" id="planes">
+      <div class="escena"><div class="tira" id="tira">
+        <div class="planes-titulo"><h2>Para antes y después de comer</h2><p>Se apartan al llegar o escribiéndolo en la nota de la reserva.</p></div>
+      </div></div>
+    </section>
+
     <section class="reservar" id="reservar">
-      <div class="reservar-titulo"><h2>Reserva en un minuto</h2><p>Elige, revisa el total y envía la solicitud. Te confirmamos por WhatsApp.</p></div>
+      <div class="reservar-lado">
+        <h2>Reserva en un minuto</h2>
+        <p class="entrada">Elige, revisa el total y envía. Te confirmamos por WhatsApp.</p>
+        <div class="boleta" id="boleta"><div class="boleta-foto" id="boleta-foto"></div><div class="boleta-datos"><strong id="boleta-nombre"></strong><p class="seleccion" id="seleccion" aria-live="polite"></p><p class="boleta-total" id="total"></p></div></div>
+      </div>
       <form id="formulario" novalidate>
         <fieldset class="tipo"><legend class="oculto">Qué quieres reservar</legend>
           <label><input type="radio" name="tipo" value="cabana" checked><span>Cabaña</span></label>
           <label><input type="radio" name="tipo" value="mesa"><span>Mesa</span></label>
         </fieldset>
+        <div data-solo="cabana"><fieldset class="cual"><legend>¿Cuál?</legend><div id="cual"></div></fieldset></div>
+        <div id="calendario" class="calendario"></div>
+        <p class="leyenda" id="leyenda"></p>
         <div class="campos">
-          <div class="columna">
-            <div data-solo="cabana"><fieldset class="cual"><legend>Cabaña</legend><div id="cual"></div></fieldset></div>
-            <div id="calendario" class="calendario"></div>
-            <p class="leyenda" id="leyenda"></p>
-          </div>
-          <div class="columna">
-            <p class="seleccion" id="seleccion" aria-live="polite"></p>
-            <div data-solo="mesa"><label for="hora">Hora</label><select id="hora" name="hora"></select></div>
-            <div><label for="personas">Personas</label><select id="personas" name="personas"></select></div>
-            <div><label for="nombre">Tu nombre</label><input id="nombre" name="nombre" autocomplete="name" maxlength="60"></div>
-            <div><label for="nota">Algo que debamos saber <small>(opcional)</small></label><textarea id="nota" name="nota" rows="2" maxlength="200"></textarea></div>
-            <p class="error" id="error" role="alert"></p>
-            <div class="total"><span id="total"></span><button class="boton" type="submit">Solicitar reserva</button></div>
-          </div>
+          <div data-solo="mesa"><label for="hora">Hora</label><select id="hora" name="hora"></select></div>
+          <div><label for="personas">Personas</label><select id="personas" name="personas"></select></div>
+          <div><label for="nombre">Tu nombre</label><input id="nombre" name="nombre" autocomplete="name" maxlength="60"></div>
+          <div class="celular"><label for="celular">Celular con WhatsApp</label><input id="celular" name="celular" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="300 000 0000"></div>
+          <div class="ancho"><label for="nota">Algo que debamos saber <small>(opcional)</small></label><textarea id="nota" name="nota" rows="2" maxlength="200"></textarea></div>
         </div>
+        <p class="error" id="error" role="alert"></p>
+        <button class="boton oscuro grande" type="submit">Solicitar reserva</button>
+        <p class="leyenda">Esta web es una demostración: la solicitud no sale de tu navegador.</p>
       </form>
     </section>
 
     <section class="llegar" id="llegar">
-      <div><h2>Horario</h2><dl><div><dt>Martes a jueves</dt><dd>12 m. a 9 p. m.</dd></div><div><dt>Viernes y sábado</dt><dd>12 m. a 10 p. m.</dd></div><div><dt>Domingo</dt><dd>12 m. a 6 p. m.</dd></div><div><dt>Lunes</dt><dd>Cerrado</dd></div></dl></div>
+      <div><h2>Restaurante</h2><dl><div><dt>Martes a jueves</dt><dd>12 m. a 9 p. m.</dd></div><div><dt>Viernes y sábado</dt><dd>12 m. a 10 p. m.</dd></div><div><dt>Domingo</dt><dd>12 m. a 6 p. m.</dd></div><div><dt>Lunes</dt><dd>Cerrado</dd></div></dl></div>
       <div><h2>Cabañas</h2><dl><div><dt>Llegada</dt><dd>Desde las 3 p. m.</dd></div><div><dt>Salida</dt><dd>Hasta las 12 m.</dd></div><div><dt>Desayuno</dt><dd>Incluido</dd></div><div><dt>Parqueadero</dt><dd>Sin costo</dd></div></dl></div>
     </section>
   </main>
+
   <footer class="pie">
     <span class="agua kc" aria-hidden="true">KiboCode.</span>
-    <p class="marca">Balcón del Yarumo</p>
+    <p class="pie-marca">Balcón del Yarumo</p>
     <p>Este lugar no existe. Es una muestra de lo que podemos hacer para un negocio como el tuyo.</p>
+    <p class="pie-menor">Fotografías de Pexels y Unsplash, usadas con sus licencias.</p>
     <a class="al-panel" href="/panel.html">Ver el panel del negocio</a>
     <a class="firma" href="https://www.kibocode.lat">
       <img src="/src/kibocode-mark.svg" alt="" width="44" height="44">
@@ -79,11 +133,18 @@
     </a>
   </footer>
 
+  <a class="sello" href="https://www.kibocode.lat">Demo de KiboCode</a>
+
+  <dialog id="menu" class="menu" aria-label="Menú">
+    <button class="abre-menu" type="button" id="cierra-menu">Cerrar</button>
+    <nav><a href="#carta">Carta</a><a href="#recorrido">Recorrido 3D</a><a href="#cabanas">Cabañas</a><a href="#planes">Planes</a><a href="#llegar">Horario</a><a href="#reservar">Reservar</a></nav>
+  </dialog>
+
   <dialog id="listo" aria-labelledby="listo-titulo">
     <h2 id="listo-titulo">Solicitud lista</h2>
     <p>En una web real, este mensaje llegaría al WhatsApp del negocio:</p>
     <pre id="mensaje" tabindex="0"></pre>
-    <div class="acciones"><a class="boton" href="/panel.html">Ver cómo la recibe el negocio</a><button class="boton claro" type="button" id="cerrar">Cerrar</button></div>
+    <div class="acciones"><a class="boton oscuro" href="/panel.html">Ver cómo la recibe el negocio</a><button class="boton claro" type="button" id="cerrar">Cerrar</button></div>
   </dialog>
   <script type="module" src="/src/principal.js"></script>
 </body>

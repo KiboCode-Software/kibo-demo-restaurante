@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { cabanas } from '../src/datos.js';
-import { estaLibre, horasDeMesa, mensaje, noches, ocupadas, pesos, sumar, total } from '../src/reservas.js';
+import { cabanas, carta, recorrido } from '../src/datos.js';
+import { nuevo } from '../src/memoria.js';
+import { abierto, celular, estaLibre, horasDeMesa, mensaje, noches, ocupadas, pesos, sumar, total } from '../src/reservas.js';
 
 const hoy = '2027-01-04'; // lunes
 const vacio = () => ({ inicio: hoy, solicitudes: [], cambios: {} });
@@ -45,4 +46,30 @@ test('el mensaje lleva todos los datos', () => {
   assert.match(m, /\$430\.000/);
   assert.doesNotMatch(m, /Nota/);
   assert.equal(pesos(1190000), '$1.190.000');
+});
+test('acepta celulares colombianos con espacios o indicativo', () => {
+  assert.equal(celular('300 555 01 23'), '3005550123');
+  assert.equal(celular('+57 300-555-0123'), '3005550123');
+  assert.deepEqual(['', '12345', '6045550123', '30055501234'].map(celular), ['', '', '', '']);
+});
+test('dice si está abierto y cuándo vuelve a abrir', () => {
+  assert.deepEqual(abierto(5, 21.5), { si: true, texto: 'Abierto hasta las 10 p. m.' });
+  assert.deepEqual(abierto(5, 22), { si: false, texto: 'Abrimos el sábado a las 12 m.' });
+  assert.deepEqual(abierto(3, 9), { si: false, texto: 'Hoy abrimos a las 12 m.' });
+  assert.deepEqual(abierto(0, 19), { si: false, texto: 'Abrimos el martes a las 12 m.' });
+});
+test('los ejemplos no se pisan entre sí ni con los días ocupados', () => {
+  const { solicitudes } = nuevo(hoy);
+  for (const s of solicitudes) {
+    const otras = { inicio: hoy, cambios: {}, solicitudes: solicitudes.filter((x) => x !== s) };
+    assert.equal(estaLibre(s.llegada, s.salida, ocupadas(s.cabana, otras, hoy)), true, s.nombre);
+    assert.ok(s.personas <= cabanas.find((c) => c.id === s.cabana).personas);
+  }
+});
+test('las fotos y los destinos que nombran los datos existen', async () => {
+  const { existsSync } = await import('node:fs');
+  const hay = (n) => existsSync(new URL(`../src/fotos/${n}.webp`, import.meta.url)) && existsSync(new URL(`../src/fotos/${n}-m.webp`, import.meta.url));
+  carta.flatMap((g) => g.platos).filter((p) => p.foto).forEach((p) => assert.ok(hay(p.foto), p.foto));
+  cabanas.forEach((c) => c.fotos.forEach((_, i) => assert.ok(hay(`${c.id}-${i + 1}`), c.id)));
+  recorrido.filter((r) => r.ir && r.ir !== 'mesa').forEach((r) => assert.ok(cabanas.some((c) => c.id === r.ir), r.ir));
 });

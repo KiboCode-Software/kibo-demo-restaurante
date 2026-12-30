@@ -9,6 +9,16 @@ npm test        # probar las reglas de reserva
 npm run build   # versión para publicar, en dist/
 ```
 
-Los textos, precios y horarios están en `src/datos.js`. No aparece en Google a propósito (`noindex`).
+| Qué | Dónde |
+| --- | --- |
+| Textos, precios, horarios y reservas de ejemplo | `src/datos.js` |
+| Reglas de reserva (probadas en `test/`) | `src/reservas.js` |
+| Parallax, transiciones y avance del recorrido | `src/movimiento.js` |
+| Maqueta 3D: terreno, cabañas, luz y cámara | `src/finca3d.js` |
+| Fotos y sus licencias | `src/fotos/`, `CREDITOS.md` |
+
+La maqueta se descarga solo cuando falta poco para llegar a ella. Si el equipo no tiene WebGL, el recorrido se cuenta con fotos; si la persona pidió menos movimiento, se quitan el parallax y las transiciones.
+
+La web no aparece en Google a propósito (`noindex`).
 
 Publicada en [restaurante.kibocode.lat](https://restaurante.kibocode.lat). Cada cambio que llega a `main` se publica solo en Cloudflare (`wrangler.jsonc`).

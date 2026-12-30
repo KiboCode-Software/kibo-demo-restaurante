@@ -52,6 +52,24 @@ export function horasDeMesa(iso) {
   return lista;
 }
 
+/** Celular colombiano: diez dígitos que empiezan por 3, con o sin 57. Devuelve '' si no sirve. */
+export function celular(texto) {
+  const n = String(texto).replace(/\D/g, '').replace(/^57(?=3\d{9}$)/, '');
+  return /^3\d{9}$/.test(n) ? n : '';
+}
+
+const DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+const hora = (h) => (h === 12 ? '12 m.' : h > 12 ? `${h - 12} p. m.` : `${h} a. m.`);
+/** ¿Está abierto el restaurante? `dia` es 0 (domingo) a 6; `h` lleva los minutos como decimal. */
+export function abierto(dia, h) {
+  const hoy = horario[dia];
+  if (hoy && h >= hoy[0] && h < hoy[1]) return { si: true, texto: `Abierto hasta las ${hora(hoy[1])}` };
+  if (hoy && h < hoy[0]) return { si: false, texto: `Hoy abrimos a las ${hora(hoy[0])}` };
+  let n = 1;
+  while (!horario[(dia + n) % 7]) n += 1;
+  return { si: false, texto: `Abrimos el ${DIAS[(dia + n) % 7]} a las ${hora(horario[(dia + n) % 7][0])}` };
+}
+
 export function mensaje(s) {
   const lineas = [`Hola, ${negocio}. Quiero hacer una reserva.`, ''];
   if (s.tipo === 'cabana') {
@@ -61,5 +79,6 @@ export function mensaje(s) {
   } else lineas.push('Mesa en el restaurante', `Día: ${enPalabras(s.dia)}`, `Hora: ${s.hora}`, `Personas: ${s.personas}`);
   if (s.nota) lineas.push(`Nota: ${s.nota}`);
   lineas.push('', `A nombre de: ${s.nombre}`);
+  if (s.celular) lineas.push(`Celular: ${s.celular}`);
   return lineas.join('\n');
 }

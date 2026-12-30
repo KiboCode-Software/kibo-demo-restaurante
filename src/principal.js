@@ -1,8 +1,9 @@
-import { cabanas, carta } from './datos.js';
+import { cabanas, carta, planes, recorrido } from './datos.js';
 import { calendario, otroMes, primerDia } from './calendario.js';
-import { cabana as dibujo, portada } from './escena.js';
+import { foto } from './fotos.js';
 import { alCambiar, guardar, leer } from './memoria.js';
-import { aIso, enPalabras, estaLibre, horasDeMesa, mensaje, noches, ocupadas, pesos, sumar, total } from './reservas.js';
+import { animar } from './movimiento.js';
+import { abierto, aIso, celular, enPalabras, estaLibre, horasDeMesa, mensaje, noches, ocupadas, pesos, sumar, total } from './reservas.js';
 
 const $ = (id) => document.getElementById(id);
 const hoy = aIso(new Date());
@@ -10,10 +11,26 @@ const ultimo = sumar(hoy, 180);
 const r = { tipo: 'cabana', cabana: cabanas[0].id, llegada: '', salida: '', dia: '', mes: primerDia(hoy) };
 const actual = () => cabanas.find((c) => c.id === r.cabana);
 
-$('paisaje').innerHTML = portada();
-$('platos').innerHTML = carta.map((g) => `<div class="grupo"><h3>${g.grupo}</h3><ul>${g.platos.map((p) => `<li><div><strong>${p.nombre}</strong><span>${p.detalle}</span></div><b>${pesos(p.precio)}</b></li>`).join('')}</ul></div>`).join('');
-$('lista-cabanas').innerHTML = cabanas.map((c) => `<article><div class="lamina">${dibujo(c.cielo, c.nombre)}</div><div class="ficha"><h3>${c.nombre}</h3><p>${c.detalle}</p><p class="precio"><b>${pesos(c.semana)}</b> por noche<br><span>${pesos(c.finde)} viernes y sábado</span></p><p>Hasta ${c.personas} personas</p><a class="boton claro" href="#reservar" data-ir="${c.id}">Ver fechas</a></div></article>`).join('');
-$('cual').innerHTML = cabanas.map((c) => `<label><input type="radio" name="cabana" value="${c.id}"><span>${c.nombre}</span></label>`).join('');
+// Contenido que sale de datos.js
+const conFoto = carta.flatMap((g) => g.platos).filter((p) => p.foto);
+$('plato').innerHTML = conFoto.map((p, i) => `<figure data-plato="${p.foto}" class="${i ? '' : 'activo'}">${foto(p.foto, '', { ancho: 1200, alto: 1500, sizes: '(max-width: 860px) 1px, 45vw' })}<figcaption>${p.nombre}</figcaption></figure>`).join('');
+$('platos').innerHTML = carta.map((g) => `<div class="grupo"><h3>${g.grupo}</h3><ul>${g.platos.map((p) => `<li ${p.foto ? `data-ver="${p.foto}"` : ''}>${p.foto ? foto(p.foto, '', { ancho: 1200, alto: 1500, sizes: '(max-width: 860px) 96px, 1px', clase: 'mini' }) : ''}<div><strong>${p.nombre}</strong><span>${p.detalle}</span></div><b>${pesos(p.precio)}</b></li>`).join('')}</ul></div>`).join('');
+$('paradas').innerHTML = recorrido.map((p, i) => `<article class="${i ? '' : 'activa'}" data-parada="${i}"><p class="reloj">${p.hora}</p><h2>${p.nombre}</h2><p>${p.texto}</p>${p.ir ? `<a class="boton" href="#reservar" data-ir="${p.ir}">${p.boton}</a>` : ''}</article>`).join('');
+$('horas').innerHTML = recorrido.map((p, i) => `<button type="button" data-hora="${i}" ${i ? '' : 'aria-current="step"'}><span>${p.nombre}</span><i></i></button>`).join('');
+$('etiquetas').innerHTML = recorrido.map((p, i) => (p.lugar ? `<button type="button" data-hora="${i}" data-lugar="${p.lugar}">${p.nombre}</button>` : '')).join('');
+$('lista-cabanas').innerHTML = cabanas.map((c) => `<article class="casa ${c.id}"><div class="casa-dentro">
+  <div class="casa-fotos" data-cabana="${c.id}">${c.fotos.map((alt, i) => `<button type="button" class="${i ? 'chica' : 'grande'}" data-foto="${i}" ${i ? `aria-label="Ampliar: ${alt}"` : `tabindex="-1" aria-label="${alt}"`}>${foto(`${c.id}-${i + 1}`, alt, i ? { ancho: 1300, alto: 1300, sizes: '(max-width: 860px) 60vw, 45vw' } : { ancho: 2000, alto: 1336, sizes: '(max-width: 860px) 100vw, 62vw' })}</button>`).join('')}</div>
+  <div class="ficha"><h3>${c.nombre}</h3><p>${c.detalle}</p><ul>${c.servicios.map((s) => `<li>${s}</li>`).join('')}</ul>
+  <p class="precio"><b>${pesos(c.semana)}</b> por noche<br><span>${pesos(c.finde)} viernes y sábado. Hasta ${c.personas} personas.</span></p><a class="boton" href="#reservar" data-ir="${c.id}">Ver fechas</a></div></div></article>`).join('');
+$('tira').insertAdjacentHTML('beforeend', planes.map((p) => `<article class="plan"><div class="plan-foto">${foto(p.foto, p.alt, ['ave', 'cosecha'].includes(p.foto) ? { ancho: 1300, alto: 1700, sizes: '(max-width: 860px) 80vw, 40vw' } : { ancho: 2000, alto: 1336, sizes: '(max-width: 860px) 80vw, 50vw' })}</div><h3>${p.nombre}</h3><p>${p.texto}</p><p class="dato">${p.dato}</p></article>`).join(''));
+$('cual').innerHTML = cabanas.map((c) => `<label><input type="radio" name="cabana" value="${c.id}"><span>${c.nombre} <small>${c.personas} pers.</small></span></label>`).join('');
+$('boleta-foto').innerHTML = [...cabanas.map((c) => [c.id, `${c.id}-1`]), ['mesa', 'costilla']].map(([id, n]) => foto(n, '', { ancho: id === 'mesa' ? 1200 : 2000, alto: id === 'mesa' ? 1500 : 1336, sizes: '460px', clase: `de-${id}` })).join('');
+
+// La hora de Colombia, esté donde esté quien visita.
+const [dia, h, m] = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Bogota', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date()).filter((p) => p.type !== 'literal').map((p) => p.value);
+const ahora = abierto(['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(dia), Number(h) + Number(m) / 60);
+$('estado-hoy').textContent = ahora.texto;
+$('estado-hoy').classList.toggle('si', ahora.si);
 
 function ver(dia) {
   const fuera = dia < hoy || dia > ultimo;
@@ -48,11 +65,13 @@ function pintar(foco) {
   opciones($('personas'), Array.from({ length: esCabana ? actual().personas : 12 }, (_, i) => i + 1), (n) => (n === 1 ? '1 persona' : `${n} personas`));
   opciones($('hora'), r.dia ? horasDeMesa(r.dia) : []);
   $('hora').disabled = !r.dia;
+  document.querySelectorAll('#boleta-foto img').forEach((i) => i.classList.toggle('activa', i.classList.contains(`de-${esCabana ? r.cabana : 'mesa'}`)));
+  $('boleta-nombre').textContent = esCabana ? `Cabaña ${actual().nombre}` : 'Mesa en el balcón';
   $('leyenda').textContent = esCabana ? 'Los días tachados están ocupados.' : 'Los lunes está cerrado.';
   if (esCabana) {
     const n = r.salida ? noches(r.llegada, r.salida).length : 0;
     $('seleccion').textContent = !r.llegada ? 'Elige el día de llegada.' : !r.salida ? `Llegas el ${enPalabras(r.llegada)}. Ahora elige la salida.` : `Del ${enPalabras(r.llegada)} al ${enPalabras(r.salida)}.`;
-    $('total').innerHTML = n ? `<b>${pesos(total(actual(), r.llegada, r.salida))}</b> ${n === 1 ? '1 noche' : `${n} noches`}` : '';
+    $('total').innerHTML = n ? `<b>${pesos(total(actual(), r.llegada, r.salida))}</b> ${n === 1 ? '1 noche' : `${n} noches`}` : `<b>${pesos(actual().semana)}</b> por noche entre semana`;
   } else {
     $('seleccion').textContent = r.dia ? `Mesa para el ${enPalabras(r.dia)}.` : 'Elige el día.';
     $('total').textContent = 'Sin costo';
@@ -92,13 +111,15 @@ $('formulario').addEventListener('submit', (e) => {
   if (r.tipo === 'cabana' && !r.salida) return falta('Elige en el calendario el día de llegada y el de salida.');
   if (r.tipo === 'mesa' && !r.dia) return falta('Elige en el calendario el día de tu mesa.');
   if (!nombre) return falta('Escribe tu nombre para la reserva.', $('nombre'));
+  const cel = celular($('celular').value);
+  if (!cel) return falta('Escribe un celular de 10 dígitos para confirmarte por WhatsApp.', $('celular'));
   const estado = leer();
   if (r.tipo === 'cabana' && !estaLibre(r.llegada, r.salida, ocupadas(r.cabana, estado, hoy))) {
     Object.assign(r, { llegada: '', salida: '' });
     pintar();
     return falta('Esas fechas se acaban de ocupar. Elige otras.');
   }
-  const base = { id: Date.now(), estado: 'nueva', tipo: r.tipo, nombre, nota: $('nota').value.trim(), personas: Number($('personas').value) };
+  const base = { id: Date.now(), estado: 'nueva', tipo: r.tipo, nombre, celular: cel, nota: $('nota').value.trim(), personas: Number($('personas').value) };
   const s = r.tipo === 'cabana' ? { ...base, cabana: r.cabana, llegada: r.llegada, salida: r.salida } : { ...base, dia: r.dia, hora: $('hora').value };
   estado.solicitudes.unshift(s);
   guardar(estado);
@@ -112,3 +133,20 @@ $('cerrar').addEventListener('click', () => $('listo').close());
 alCambiar(() => pintar());
 pintar();
 $('personas').value = '2';
+
+// Cambiar la foto grande de una cabaña por la que se toca
+$('lista-cabanas').addEventListener('click', (e) => {
+  const b = e.target.closest('.chica');
+  if (!b) return;
+  const grande = b.parentElement.querySelector('.grande');
+  const a = grande.firstElementChild, c = b.firstElementChild;
+  const cambiar = () => { b.append(a); grande.append(c); b.setAttribute('aria-label', `Ampliar: ${a.alt}`); grande.setAttribute('aria-label', c.alt); };
+  if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    a.style.viewTransitionName = 'foto-a'; c.style.viewTransitionName = 'foto-c';
+    document.startViewTransition(cambiar).finished.finally(() => { a.style.viewTransitionName = c.style.viewTransitionName = ''; });
+  } else cambiar();
+});
+$('abre-menu').addEventListener('click', () => $('menu').showModal());
+$('menu').addEventListener('click', (e) => { if (e.target.closest('a, button')) $('menu').close(); });
+
+animar();

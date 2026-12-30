@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Panel de reservas · Demostración de KiboCode</title>
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#0c2b26">
+  <meta name="theme-color" content="#1e2a2a">
   <link rel="icon" href="/icono.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/src/estilo.css">
 </head>
@@ -13,7 +13,8 @@
   <p class="aviso">Demostración de <a href="https://www.kibocode.lat">KiboCode</a>. En un proyecto real, este panel pide usuario y contraseña.</p>
   <header class="cabeza"><a class="marca" href="/">Balcón del Yarumo</a><a class="boton chico" href="/">Ver la web</a></header>
   <main>
-    <div class="panel-cabeza"><div><h1>Reservas</h1><p>Así las ve el negocio. Todo queda solo en tu navegador: puedes probar sin miedo.</p></div><button class="boton claro chico" type="button" id="reiniciar">Borrar las pruebas</button></div>
+    <div class="panel-cabeza"><div><h1>Reservas</h1><p id="resumen"></p><p>Todo queda solo en tu navegador: puedes probar sin miedo.</p></div><button class="boton claro chico" type="button" id="reiniciar">Volver a empezar</button></div>
+    <section class="ocupacion" aria-labelledby="t0"><h2 id="t0">Próximos 30 días</h2><div class="rejilla" id="rejilla" tabindex="0" role="region" aria-labelledby="t0"></div><ul class="claves"><li>Libre</li><li class="pendiente">Por responder</li><li class="reservado">Confirmada</li><li class="bloqueado">Bloqueada</li></ul></section>
     <section aria-labelledby="t1"><h2 id="t1">Solicitudes</h2><p class="oculto" id="aviso" role="status"></p><div id="solicitudes"></div></section>
     <section class="bloqueo" aria-labelledby="t2"><h2 id="t2">Calendario</h2><div id="cual" role="radiogroup" aria-label="Cabaña"></div><div id="calendario"></div><p class="leyenda">Toca un día para bloquearlo o liberarlo. Los tachados no se pueden reservar en la web.</p></section>
   </main>

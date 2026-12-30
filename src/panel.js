@@ -1,7 +1,7 @@
 import { cabanas } from './datos.js';
 import { calendario, otroMes, primerDia } from './calendario.js';
 import { alCambiar, guardar, leer, reiniciar } from './memoria.js';
-import { aIso, enPalabras, estaLibre, noches, ocupadas, pesos, sumar, total } from './reservas.js';
+import { aFecha, aIso, enPalabras, estaLibre, noches, ocupadas, pesos, sumar, total } from './reservas.js';
 
 const $ = (id) => document.getElementById(id);
 const hoy = aIso(new Date());
@@ -26,13 +26,30 @@ function tarjeta(s, estado) {
   const boton = (hace, texto, claro) => `<button type="button" class="boton chico ${claro ? 'claro' : ''}" data-id="${s.id}" data-hace="${hace}">${texto}</button>`;
   const acciones = s.estado === 'nueva' ? `${choca ? '' : boton('confirmada', 'Confirmar')}${boton('rechazada', 'Rechazar', true)}` : s.estado === 'confirmada' ? boton('rechazada', 'Cancelar reserva', true) : '';
   return `<article class="solicitud"><header><h3>${seguro(s.nombre)}</h3><span class="estado ${s.estado}">${s.estado[0].toUpperCase()}${s.estado.slice(1)}</span></header>
-    <p>${datos}</p><p>${s.personas === 1 ? '1 persona' : `${s.personas} personas`}</p>
+    <p>${datos}</p><p>${s.personas === 1 ? '1 persona' : `${s.personas} personas`}${s.celular ? `, <a href="tel:+57${s.celular}">${s.celular}</a>` : ''}${s.ejemplo ? ' (ejemplo)' : ''}</p>
     ${s.nota ? `<p>Nota: ${seguro(s.nota)}</p>` : ''}${choca ? '<p class="error">Estas fechas ya están ocupadas.</p>' : ''}
     ${acciones ? `<div class="acciones">${acciones}</div>` : ''}</article>`;
 }
 
+/** Tablero: una fila por cabaña y una columna por noche. */
+function tablero(estado) {
+  const dias = Array.from({ length: 30 }, (_, i) => sumar(hoy, i));
+  const con = (c, tipo) => new Set(estado.solicitudes.filter((s) => s.cabana === c.id && s.estado === tipo).flatMap((s) => noches(s.llegada, s.salida)));
+  const filas = cabanas.map((c) => {
+    const si = con(c, 'confirmada'), espera = con(c, 'nueva'), no = ocupadas(c.id, estado, hoy);
+    return `<tr><th scope="row">${c.nombre}</th>${dias.map((d) => { const e = si.has(d) ? 'reservado' : no.has(d) ? 'bloqueado' : espera.has(d) ? 'pendiente' : ''; const voz = { reservado: 'confirmada', bloqueado: 'bloqueada', pendiente: 'por responder' }[e] ?? 'libre'; return `<td class="${e}" title="${enPalabras(d)}: ${voz}"><span class="oculto">${voz}</span></td>`; }).join('')}</tr>`;
+  }).join('');
+  $('rejilla').innerHTML = `<table><thead><tr><td></td>${dias.map((d) => `<th scope="col">${aFecha(d).getDate()}</th>`).join('')}</tr></thead><tbody>${filas}</tbody></table>`;
+  const nuevas = estado.solicitudes.filter((s) => s.estado === 'nueva').length;
+  const firmes = estado.solicitudes.filter((s) => s.estado === 'confirmada' && s.cabana);
+  const plata = firmes.reduce((t, s) => t + total(cabanas.find((c) => c.id === s.cabana), s.llegada, s.salida), 0);
+  const n = firmes.reduce((t, s) => t + noches(s.llegada, s.salida).length, 0);
+  $('resumen').textContent = `${nuevas === 0 ? 'Nada por responder' : nuevas === 1 ? '1 solicitud por responder' : `${nuevas} solicitudes por responder`}. ${n === 1 ? '1 noche confirmada' : `${n} noches confirmadas`} por ${pesos(plata)}.`;
+}
+
 function pintar(foco) {
   const estado = leer();
+  tablero(estado);
   $('solicitudes').innerHTML = estado.solicitudes.map((s) => tarjeta(s, estado)).join('') || '<div class="vacio"><p>Todavía no hay solicitudes. Haz una reserva en la web y aparecerá aquí.</p><a class="boton" href="/#reservar">Hacer una reserva de prueba</a></div>';
   const dias = ocupadas(cual, estado, hoy);
   const fijas = confirmadas(estado);
@@ -77,7 +94,7 @@ $('calendario').addEventListener('click', (e) => {
 $('cual').addEventListener('change', (e) => { cual = e.target.value; pintar(); });
 $('reiniciar').addEventListener('click', () => {
   reiniciar();
-  $('aviso').textContent = 'Se borraron las pruebas.';
+  $('aviso').textContent = 'Se borraron las pruebas y volvieron los ejemplos.';
   pintar();
 });
 alCambiar(() => pintar());
