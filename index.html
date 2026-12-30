@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Balcón del Yarumo · Demostración de KiboCode</title>
+  <meta name="description" content="Demostración de KiboCode: la web de un restaurante con cabañas, con carta, calendario y reservas.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0c2b26">
+  <link rel="icon" href="/icono.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/src/estilo.css">
+</head>
+<body>
+  <a class="salto" href="#contenido">Ir al contenido</a>
+  <p class="aviso">Negocio ficticio, creado por <a href="https://www.kibocode.lat">KiboCode</a> como demostración. Las reservas no son reales.</p>
+  <header class="cabeza">
+    <a class="marca" href="/">Balcón del Yarumo</a>
+    <nav aria-label="Principal"><a href="#carta">Carta</a><a href="#cabanas">Cabañas</a><a href="#llegar">Horario</a><a class="boton chico" href="#reservar">Reservar</a></nav>
+  </header>
+  <main id="contenido">
+    <section class="portada">
+      <div id="paisaje"></div>
+      <div class="portada-texto">
+        <h1><span>Cena con vista.</span> <span>Quédate a dormir.</span></h1>
+        <p>Cocina de montaña y tres cabañas para despertar entre la neblina.</p>
+        <div class="acciones"><a class="boton" href="#reservar" data-ir="mesa">Reservar una mesa</a><a class="boton claro" href="#cabanas">Ver las cabañas</a></div>
+      </div>
+    </section>
+
+    <section class="carta" id="carta">
+      <div class="carta-intro"><h2>La carta</h2><p>Corta y de temporada. Si tienes una alergia, cuéntanos en la reserva.</p></div>
+      <div id="platos"></div>
+    </section>
+
+    <section class="cabanas" id="cabanas">
+      <h2>Tres cabañas sobre el valle</h2>
+      <div id="lista-cabanas"></div>
+    </section>
+
+    <section class="reservar" id="reservar">
+      <div class="reservar-titulo"><h2>Reserva en un minuto</h2><p>Elige, revisa el total y envía la solicitud. Te confirmamos por WhatsApp.</p></div>
+      <form id="formulario" novalidate>
+        <fieldset class="tipo"><legend class="oculto">Qué quieres reservar</legend>
+          <label><input type="radio" name="tipo" value="cabana" checked><span>Cabaña</span></label>
+          <label><input type="radio" name="tipo" value="mesa"><span>Mesa</span></label>
+        </fieldset>
+        <div class="campos">
+          <div class="columna">
+            <div data-solo="cabana"><fieldset class="cual"><legend>Cabaña</legend><div id="cual"></div></fieldset></div>
+            <div id="calendario" class="calendario"></div>
+            <p class="leyenda" id="leyenda"></p>
+          </div>
+          <div class="columna">
+            <p class="seleccion" id="seleccion" aria-live="polite"></p>
+            <div data-solo="mesa"><label for="hora">Hora</label><select id="hora" name="hora"></select></div>
+            <div><label for="personas">Personas</label><select id="personas" name="personas"></select></div>
+            <div><label for="nombre">Tu nombre</label><input id="nombre" name="nombre" autocomplete="name" maxlength="60"></div>
+            <div><label for="nota">Algo que debamos saber <small>(opcional)</small></label><textarea id="nota" name="nota" rows="2" maxlength="200"></textarea></div>
+            <p class="error" id="error" role="alert"></p>
+            <div class="total"><span id="total"></span><button class="boton" type="submit">Solicitar reserva</button></div>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <section class="llegar" id="llegar">
+      <div><h2>Horario</h2><dl><div><dt>Martes a jueves</dt><dd>12 m. a 9 p. m.</dd></div><div><dt>Viernes y sábado</dt><dd>12 m. a 10 p. m.</dd></div><div><dt>Domingo</dt><dd>12 m. a 6 p. m.</dd></div><div><dt>Lunes</dt><dd>Cerrado</dd></div></dl></div>
+      <div><h2>Cabañas</h2><dl><div><dt>Llegada</dt><dd>Desde las 3 p. m.</dd></div><div><dt>Salida</dt><dd>Hasta las 12 m.</dd></div><div><dt>Desayuno</dt><dd>Incluido</dd></div><div><dt>Parqueadero</dt><dd>Sin costo</dd></div></dl></div>
+    </section>
+  </main>
+  <footer class="pie"><p class="marca">Balcón del Yarumo</p><p>Este lugar no existe. Es una muestra de lo que <a href="https://www.kibocode.lat">KiboCode</a> puede hacer para un negocio como el tuyo.</p><a href="/panel.html">Ver el panel del negocio</a></footer>
+
+  <dialog id="listo" aria-labelledby="listo-titulo">
+    <h2 id="listo-titulo">Solicitud lista</h2>
+    <p>En una web real, este mensaje llegaría al WhatsApp del negocio:</p>
+    <pre id="mensaje" tabindex="0"></pre>
+    <div class="acciones"><a class="boton" href="/panel.html">Ver cómo la recibe el negocio</a><button class="boton claro" type="button" id="cerrar">Cerrar</button></div>
+  </dialog>
+  <script type="module" src="/src/principal.js"></script>
+</body>
+</html>
