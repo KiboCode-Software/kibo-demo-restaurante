@@ -2,7 +2,13 @@
   // Cloudflare compila y publica solo cada cambio que llega a la rama main.
   "name": "kibo-demo-restaurante",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./dist" },
+  // Solo /api pasa por el servidor; las páginas y las fotos se sirven directo.
+  "main": "servidor/index.js",
+  "assets": { "directory": "./dist", "run_worker_first": ["/api/*"] },
+  // Una sala por cada demostración: guarda los pedidos y los reparte en vivo.
+  "durable_objects": { "bindings": [{ "name": "SALAS", "class_name": "Sala" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Sala"] }],
+  "ratelimits": [{ "name": "LIMITE", "namespace_id": "4180", "simple": { "limit": 100, "period": 60 } }],
   "routes": [{ "pattern": "restaurante.kibocode.lat", "custom_domain": true }],
   "workers_dev": false,
   "preview_urls": false

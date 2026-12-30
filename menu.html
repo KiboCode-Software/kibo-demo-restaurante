@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#1e2a2a">
+  <link rel="icon" href="/icono.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/src/estilo.css">
+  <title>Menú · Balcón del Yarumo</title>
+</head>
+<body class="menu-qr">
+  <header class="cabeza"><a class="marca" href="/">Balcón del Yarumo</a><button class="boton chico" type="button" id="cambiar-mesa" aria-haspopup="dialog"></button></header>
+  <main>
+    <section class="en-curso" id="en-curso" aria-labelledby="t-curso" hidden><h2 id="t-curso">Tu mesa</h2><p class="sin-senal" id="sin-senal" role="status" hidden>Sin conexión. Volvemos a intentar solos.</p><ul id="mis-pedidos" aria-live="polite"></ul><p class="en-curso-total" id="mi-cuenta"></p></section>
+    <section class="carta" id="carta">
+      <div class="carta-titulo"><h1>La carta</h1>
+        <fieldset class="tipo modo"><legend class="oculto">Qué quieres hacer</legend><label><input type="radio" name="modo" value="pedir" checked><span>Pedir a la mesa</span></label><label><input type="radio" name="modo" value="reservar"><span>Reservar</span></label></fieldset>
+        <p id="modo-texto"></p></div>
+      <form class="filtros" id="filtros"><fieldset><legend class="oculto">Qué parte de la carta ver</legend></fieldset>
+        <label class="verde"><input type="checkbox" name="verde"><span>Sin carne ni pescado</span></label></form>
+      <div id="platos"></div>
+      <p class="carta-pie">Precios en pesos, con impuestos. La propina es voluntaria. Si tienes una alergia, dile al mesero antes de pedir.</p>
+      <p class="carta-pie">Demostración de <a href="https://www.kibocode.lat">KiboCode</a>: el pedido llega a una <a href="/cocina">cocina de prueba</a> y se borra después de un día.</p>
+    </section>
+  </main>
+
+  <div class="cuenta" id="cuenta" hidden><p id="cuenta-texto" aria-live="polite"></p><button class="boton chico" type="button" id="seguir"></button></div>
+  <dialog id="detalle" class="detalle" aria-labelledby="detalle-nombre"></dialog>
+  <dialog id="revisar" aria-labelledby="revisar-titulo">
+    <form id="enviar" novalidate>
+      <h2 id="revisar-titulo">Tu pedido</h2>
+      <ul class="comanda" id="lineas"></ul>
+      <fieldset class="elige-mesa" id="elige-mesa"><legend>¿En qué mesa estás?</legend><div id="numeros"></div></fieldset>
+      <div><label for="nota">¿Algo para la cocina? <small>(opcional)</small></label><textarea id="nota" rows="2" maxlength="140" placeholder="Sin ají, término medio…"></textarea></div>
+      <p class="error" id="error" role="alert"></p>
+      <button class="boton oscuro grande" type="submit" id="mandar"></button>
+      <button class="boton claro" type="button" data-cerrar>Seguir mirando</button>
+    </form>
+  </dialog>
+  <dialog id="mesas" aria-labelledby="mesas-titulo"><h2 id="mesas-titulo">¿En qué mesa estás?</h2><p>Está escrito junto al código QR.</p><div class="elige-mesa" id="numeros-2"></div></dialog>
+  <script type="module" src="/src/menu.js"></script>
+</body>
+</html>

@@ -47,6 +47,9 @@ export const carta = [
 ];
 export const platos = carta.flatMap((g) => g.platos);
 
+// Mesas del restaurante: cada una tiene su código QR.
+export const mesas = 8;
+
 // Los que van en la mesa giratoria, en orden. Cada uno tiene su foto recortada: mesa-<id>.webp.
 export const servidos = ['trucha', 'arroz', 'lomo', 'crema', 'frijoles', 'sopa'];
 

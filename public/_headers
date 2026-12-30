@@ -3,7 +3,7 @@
   X-Robots-Tag: noindex, nofollow
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
-  Content-Security-Policy: default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self' https://www.kibocode.lat
+  Content-Security-Policy: default-src 'self'; img-src 'self' data:; connect-src 'self' wss://restaurante.kibocode.lat; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self' https://www.kibocode.lat
 
 # Los archivos de /assets llevan su versión en el nombre: se pueden guardar para siempre.
 /assets/*

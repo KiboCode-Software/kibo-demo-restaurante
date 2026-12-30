@@ -29,4 +29,4 @@ Para un cliente real se cambian por fotos propias: basta con reemplazar los arch
 | `fogata` | Unsplash `photo-1478131143081-80f7f84ca84d` |
 | `niebla-velo` y la maqueta 3D | Hechas para este proyecto, con código |
 
-Bibliotecas: [GSAP](https://gsap.com/standard-license) (sin costo, licencia propia), [Lenis](https://github.com/darkroomengineering/lenis) (MIT), [three.js](https://threejs.org) (MIT), [d3-contour](https://github.com/d3/d3-contour) (ISC). Tipografías Young Serif, Rethink Sans y Archivo (OFL).
+Bibliotecas: [GSAP](https://gsap.com/standard-license) (sin costo, licencia propia), [Lenis](https://github.com/darkroomengineering/lenis) (MIT), [three.js](https://threejs.org) (MIT), [d3-contour](https://github.com/d3/d3-contour) (ISC), [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) (MIT). Tipografías Young Serif, Rethink Sans y Archivo (OFL).

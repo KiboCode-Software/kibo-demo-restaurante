@@ -133,7 +133,7 @@ button { font: inherit; color: inherit; }
 .filtros label { position: relative; flex: none; }
 .filtros input { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; margin: 0; opacity: 0; cursor: pointer; }
 .filtros span { display: flex; align-items: center; min-height: 44px; padding: 4px 17px; border-radius: 99px; transition: background .2s, color .2s; white-space: nowrap; }
-.filtros label:hover span { background: #f3c6a6; }
+@media (hover: hover) { .filtros label:hover span { background: #f3c6a6; } }
 .filtros :checked + span { background: var(--noche) !important; color: #fff; }
 .filtros input:focus-visible + span { outline: 3px solid var(--noche); outline-offset: 2px; }
 .filtros .verde span { border: 2px solid var(--hoja); }
@@ -391,6 +391,91 @@ dialog .claro:hover { background: var(--noche); border-color: var(--noche); colo
 .claves li { display: flex; align-items: center; gap: 8px; }
 .claves li::before { content: ''; width: 16px; height: 16px; border-radius: 4px; background: #e9ede4; }
 
+/* Menú del código QR */
+.menu-qr .cabeza, .cocina .cabeza { position: static; background: var(--noche); color: #fff; gap: 12px; }
+.menu-qr .carta { padding-top: clamp(28px, 5vw, 72px); padding-bottom: 130px; min-height: 100vh; }
+.menu-qr .carta-titulo h1 { font-size: clamp(56px, 10vw, 140px); line-height: .9; }
+.menu-qr .carta-titulo p { flex-basis: 100%; }
+.menu-qr .filtros { top: 0 !important; }
+.menu-qr .carta-pie + .carta-pie { margin-top: 12px; }
+.modo { background: #f3c6a6; width: min(400px, 100%); }
+.modo span { font-size: 17px; padding: 6px 12px; white-space: nowrap; }
+.en-curso { background: var(--monte); color: #fff; padding: 24px var(--lado) 26px; }
+.en-curso h2 { font-size: 30px; margin-bottom: 14px; }
+.en-curso ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 12px; }
+.en-curso li { display: grid; gap: 3px; align-content: start; padding: 16px 18px; border-radius: 18px; background: #ffffff17; overflow-wrap: anywhere; }
+.en-curso li small { color: #d5ddd2; }
+.en-curso-total { margin-top: 16px; }
+.en-curso-total b { font-size: 22px; }
+.recien li:first-child { animation: llegar 1s cubic-bezier(.2, .7, .1, 1); }
+@keyframes llegar { from { transform: translateY(26px) scale(.96); opacity: 0; } }
+.pasos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-bottom: 8px; }
+.pasos i { height: 6px; border-radius: 9px; background: #ffffff33; transition: background .5s; }
+.nuevo .pasos i:nth-child(1), .preparando .pasos i:nth-child(-n+2), .servido .pasos i { background: var(--maiz); }
+.preparando .pasos i:nth-child(2) { animation: latir 1.6s ease-in-out infinite alternate; }
+@keyframes latir { to { opacity: .45; } }
+.cancelado .pasos i { background: #f08a6b; }
+.sin-senal { margin-bottom: 12px; font-weight: 600; color: var(--maiz); }
+#revisar { width: min(520px, calc(100vw - 32px)); }
+#enviar { background: none; padding: 0; border-radius: 0; gap: 18px; }
+#lineas li { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 8px 0; border-bottom: 1px solid var(--linea); }
+#lineas small { display: block; }
+.elige-mesa > div, #numeros-2 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+#numeros-2 { margin-top: 18px; }
+.elige-mesa label { position: relative; }
+.elige-mesa input { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; margin: 0; opacity: 0; cursor: pointer; }
+.elige-mesa span { display: grid; place-items: center; min-height: 54px; border-radius: 14px; background: #fff; border: 2px solid var(--linea); font-size: 20px; }
+.elige-mesa :checked + span { background: var(--noche); border-color: var(--noche); color: #fff; }
+.elige-mesa input:focus-visible + span { outline: 3px solid var(--maiz); outline-offset: 2px; }
+
+/* Cocina */
+body.cocina { background: #161f1f; color: #fff; min-height: 100vh; }
+.cocina .marca { font-size: 26px; margin: 0; }
+.cocina .aviso { color: var(--texto); }
+.senal { display: flex; align-items: center; gap: 9px; margin-right: auto; font-weight: 600; }
+.senal::before { content: ''; width: 11px; height: 11px; border-radius: 50%; background: #f08a6b; }
+.senal.si::before { background: #a6e08a; }
+.cocina main { padding: 28px var(--lado) 60px; }
+.cocina main > .error { color: #ffb69c; margin-bottom: 14px; }
+.invitacion { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: clamp(28px, 6vw, 90px); min-height: 70vh; }
+.invitacion > div:last-child { max-width: 480px; }
+.invitacion p { margin: 18px 0 26px; font-size: 20px; }
+.invitacion h2 { font-size: clamp(36px, 4.6vw, 68px); }
+.qr { width: min(400px, 100%); border-radius: 26px; overflow: clip; }
+.qr svg, .hoja svg { display: block; width: 100%; height: auto; }
+.columnas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; align-items: start; }
+.columnas h2 { font-size: 30px; display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.columnas h2 span:not(:empty) { font: 700 18px/1 var(--letra); min-width: 34px; padding: 8px 10px; border-radius: 99px; text-align: center; background: var(--maiz); color: var(--texto); }
+.ticket { background: var(--bruma); color: var(--texto); border-radius: 20px; padding: 18px 20px 20px; margin-bottom: 14px; overflow-wrap: anywhere; }
+.ticket.recien { animation: llegar .8s cubic-bezier(.2, .7, .1, 1); box-shadow: 0 0 0 5px var(--maiz); }
+.ticket header { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 10px; }
+.ticket h3 { font-size: 30px; }
+.ticket time, .ticket header strong { font-weight: 600; font-variant-numeric: tabular-nums; }
+.ticket header strong { font-size: 21px; }
+.ticket .tarde { color: #a02c08; }
+.ticket .comanda { font-size: 19px; }
+.ticket .comanda b { display: inline-block; min-width: 1.5em; }
+.ticket .nota { margin-top: 10px; padding: 10px 14px; border-radius: 12px; background: #fbe4b4; font-weight: 600; }
+.ticket .acciones { margin-top: 16px; }
+.ticket .claro:hover { background: var(--noche); border-color: var(--noche); color: #fff; }
+.espera, .nada { color: var(--suave); }
+.nada { color: #b9c6bf; }
+dialog.codigos.codigos { width: min(1000px, calc(100vw - 32px)); max-width: none; }
+.codigos-cabeza p { max-width: 54ch; margin-bottom: 18px; }
+.hojas { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 16px; margin-top: 26px; }
+.hoja { background: #fff; border-radius: 20px; padding: 18px; text-align: center; font-size: 15px; line-height: 1.35; }
+.hoja p:first-child { font: 400 18px/1.2 var(--titulo); }
+.hoja h3 { font-size: 34px; margin-bottom: 6px; }
+.solo-imprimir { display: none; }
+@media print {
+  @page { margin: 10mm; }
+  .no-imprimir { display: none !important; }
+  body.cocina { background: #fff; color: #000; min-height: 0; }
+  .solo-imprimir { display: block; margin: 0; }
+  .hoja { float: left; width: 48%; height: 122mm; margin: 0 1% 4mm; border: 1px dashed #999; padding: 9mm 6mm; break-inside: avoid; }
+  .hoja svg { width: 66mm; margin: 2mm auto; }
+}
+
 @media (max-width: 1080px) { .cabeza nav { display: none; } .abre-menu { display: block; } }
 @media (max-width: 860px) {
   .reservar, .llegar, .panel main { grid-template-columns: minmax(0, 1fr); }
@@ -423,6 +508,18 @@ dialog .claro:hover { background: var(--noche); border-color: var(--noche); colo
   .plato-texto > span { font-size: 16px; padding-right: 0; }
   .plato-texto b { grid-area: auto; font-size: 17px; }
   .mas { right: 0; bottom: 10px; width: 46px; height: 46px; }
+  .columnas { grid-template-columns: minmax(0, 1fr); gap: 30px; }
+  .cocina .cabeza { flex-wrap: wrap; }
+  .cocina .marca { margin-right: 4px; }
+  .menu-qr .cabeza .boton { display: inline-flex; }
+  .panel .cabeza .boton, .cocina .cabeza .boton { display: inline-flex; padding: 6px 15px; }
+  .panel .cabeza { flex-wrap: wrap; gap: 8px 10px; }
+  .cuenta .boton { padding: 6px 15px; flex: none; }
+  /* En la web van dos botones: la cantidad se muestra sola, en un círculo. */
+  .web .cuenta { padding-left: 12px; }
+  .web .cuenta p { margin-right: auto; font-weight: 600; }
+  .web .cuenta b { display: inline-grid; place-items: center; min-width: 32px; height: 32px; padding: 0 8px; border-radius: 99px; background: var(--bruma); color: var(--texto); }
+  .web .cuenta b span { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
   dialog.detalle.detalle { width: 100vw; max-height: 94dvh; margin: auto 0 0; border-radius: 26px 26px 0 0; }
   .detalle[open] { grid-template-columns: minmax(0, 1fr); }
   .detalle-foto { min-height: 0; aspect-ratio: 5 / 4; }
