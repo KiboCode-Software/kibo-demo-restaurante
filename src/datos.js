@@ -1,25 +1,54 @@
 // Negocio inventado por KiboCode para mostrar cómo funciona una web con reservas.
 export const negocio = 'Balcón del Yarumo';
 
-// `foto` es el nombre del archivo en src/fotos. Solo la llevan los platos que tienen una imagen fiel.
+// `id` es también el nombre de la foto en src/fotos. `apaisada`: su tarjeta ocupa dos columnas.
+// `va` es el id de lo que se recomienda para acompañar.
 export const carta = [
   { grupo: 'Para compartir', platos: [
-    { nombre: 'Empanadas de trucha', detalle: 'Seis unidades, masa de maíz y suero de limón mandarino', precio: 26000, foto: 'empanadas' },
-    { nombre: 'Patacones del balcón', detalle: 'Con hogao, queso rallado y ají de la casa', precio: 24000 },
-    { nombre: 'Chicharrón de siete patas', detalle: 'Con arepa redonda y guacamole', precio: 32000 },
+    { id: 'empanadas', nombre: 'Empanadas de trucha', detalle: 'Seis, con suero de limón mandarino', precio: 26000, carne: true, va: 'limonada',
+      cuento: 'La masa se muele en la mañana y se rellena con trucha ahumada y papa criolla. Se fríen cuando las pides.', contiene: ['pescado', 'lácteos'] },
+    { id: 'chicharron', nombre: 'Chicharrón con limón', detalle: 'Blando por dentro, crocante por fuera', precio: 32000, carne: true, va: 'maracuya',
+      cuento: 'Primero a fuego bajo en su propia grasa y al final a fuego alto, para que el cuero reviente. Solo lleva sal y limón.', contiene: [] },
+    { id: 'tostadas', nombre: 'Tostadas de breva', detalle: 'Cuajada fresca, breva y miel de caña', precio: 24000, va: 'limonada',
+      cuento: 'Pan de la casa tostado en la plancha, cuajada del día y brevas del solar. La flor también se come.', contiene: ['gluten', 'lácteos'] },
+  ] },
+  { grupo: 'Sopas', platos: [
+    { id: 'sopa', nombre: 'Sopa de la vereda', detalle: 'Fríjol blanco, papa, mazorca, aguacate y ají', precio: 28000, apaisada: true, va: 'limonada',
+      cuento: 'La que se toma al mediodía en las fincas de por aquí. El ají va encima: si no te gusta el picante, dinos y lo quitamos.', contiene: [] },
+    { id: 'crema', nombre: 'Crema de espinaca', detalle: 'Champiñones dorados y aceite de cilantro', precio: 22000, va: 'tostadas',
+      cuento: 'Espinaca de la huerta con un poco de papa, para que espese sin harina. Llega en cuenco de madera y guarda bien el calor.', contiene: ['lácteos'] },
   ] },
   { grupo: 'Platos fuertes', platos: [
-    { nombre: 'Trucha al trapiche', detalle: 'Entera, con reducción de panela, limón y ensalada', precio: 48000, foto: 'trucha' },
-    { nombre: 'Costilla en guarapo', detalle: 'Cocida seis horas, sobre puré de arracacha', precio: 56000, foto: 'costilla' },
-    { nombre: 'Arroz de monte', detalle: 'Cremoso, con setas y queso campesino. Vegetariano', precio: 38000, foto: 'arroz' },
-    { nombre: 'Bandeja de la vereda', detalle: 'Fríjol, carne molida, chicharrón, huevo y maduro', precio: 44000 },
+    { id: 'trucha', nombre: 'Trucha al trapiche', detalle: 'Entera, con reducción de panela y ensalada', precio: 48000, carne: true, va: 'maracuya',
+      cuento: 'Va entera a la parrilla con rodajas de limón. La reducción de panela llega aparte, en jarrita, para que decidas cuánta.', contiene: ['pescado'] },
+    { id: 'costilla', nombre: 'Costilla en guarapo', detalle: 'Seis horas de cocción, con puré de arracacha', precio: 56000, carne: true, va: 'limonada',
+      cuento: 'Se cocina en guarapo de caña hasta que suelta el hueso. No hace falta cuchillo.', contiene: ['lácteos'] },
+    { id: 'arroz', nombre: 'Arroz de monte', detalle: 'Cremoso, con setas y queso campesino', precio: 38000, va: 'limonada',
+      cuento: 'Se revuelve al momento y tarda unos veinte minutos. Mientras tanto, unas tostadas de breva.', contiene: ['lácteos'] },
+    { id: 'lomo', nombre: 'Lomo al carbón', detalle: 'Vegetales asados y crema de queso con hierbas', precio: 58000, carne: true, apaisada: true, va: 'maracuya',
+      cuento: 'Sobre brasa de leña, en término medio si no dices otra cosa. Los vegetales cambian con lo que dé la huerta.', contiene: ['lácteos'] },
+    { id: 'frijoles', nombre: 'Fríjoles de la casa', detalle: 'Con arroz sofrito y queso rallado', precio: 34000, va: 'maracuya',
+      cuento: 'Remojados desde la noche anterior y cocidos con hogao, sin tocino. El arroz se moldea y se dora por debajo.', contiene: ['lácteos'] },
   ] },
-  { grupo: 'Dulce y café', platos: [
-    { nombre: 'Torta de banano', detalle: 'Tibia, con helado de café', precio: 18000, foto: 'torta' },
-    { nombre: 'Brevas con arequipe', detalle: 'Con cuajada fresca', precio: 16000 },
-    { nombre: 'Café de la finca', detalle: 'Filtrado en la mesa, para dos', precio: 14000, foto: 'cafe' },
+  { grupo: 'Dulce', platos: [
+    { id: 'torta', nombre: 'Torta de banano', detalle: 'Con nueces, servida tibia', precio: 18000, va: 'cafe',
+      cuento: 'Banano bien maduro, panela y nueces. Se hornea a las tres de la tarde y casi nunca llega a la noche.', contiene: ['gluten', 'huevo', 'frutos secos'] },
+    { id: 'brevas', nombre: 'Torta de queso y breva', detalle: 'Con miel de la finca', precio: 20000, apaisada: true, va: 'cafe',
+      cuento: 'Queso crema horneado sobre galleta, con brevas frescas y miel por encima. Alcanza para dos.', contiene: ['gluten', 'huevo', 'lácteos'] },
+  ] },
+  { grupo: 'Para tomar', platos: [
+    { id: 'cafe', nombre: 'Café de la finca', detalle: 'Filtrado en la mesa, para dos', precio: 14000, va: 'torta',
+      cuento: 'Sale del cafetal que ves en el recorrido. Lo colamos frente a ti y te contamos de qué lote viene.', contiene: [] },
+    { id: 'maracuya', nombre: 'Maracuyá con piña', detalle: 'Pulpa natural, hierbabuena y hielo', precio: 14000, va: 'chicharron',
+      cuento: 'Con las semillas, sin colar. Se puede pedir sin azúcar.', contiene: [] },
+    { id: 'limonada', nombre: 'Limonada con hierbabuena', detalle: 'Con soda y un fondo de panela', precio: 11000, va: 'empanadas',
+      cuento: 'La panela queda abajo: revuelve antes del primer sorbo.', contiene: [] },
   ] },
 ];
+export const platos = carta.flatMap((g) => g.platos);
+
+// Los que van en la mesa giratoria, en orden. Cada uno tiene su foto recortada: mesa-<id>.webp.
+export const servidos = ['trucha', 'arroz', 'lomo', 'crema', 'frijoles', 'sopa'];
 
 // `ocupadas` son días contados desde hoy: así el calendario siempre tiene ejemplos.
 export const cabanas = [

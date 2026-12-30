@@ -55,14 +55,21 @@
       </div>
     </section>
 
-    <section class="carta" id="carta">
-      <div class="carta-foto" aria-hidden="true"><div class="plato" id="plato"></div></div>
-      <div class="carta-lista">
-        <h2>La carta</h2>
-        <p class="entrada">Corta y de temporada. Si tienes una alergia, cuéntanos en la reserva.</p>
-        <div id="platos"></div>
-        <a class="boton oscuro" href="#reservar" data-ir="mesa">Reservar una mesa</a>
+    <section class="mesa" id="mesa" aria-labelledby="mesa-titulo">
+      <div class="escena">
+        <div class="giro" aria-hidden="true"><div class="rueda" id="rueda"></div></div>
+        <h2 class="mesa-titulo" id="mesa-titulo">Y esto es lo que llega a ella</h2>
+        <div class="servidos" id="servidos"></div>
+        <div class="mesa-nav"><button class="flecha" type="button" data-girar="-1" aria-label="Plato anterior">←</button><button class="flecha" type="button" data-girar="1" aria-label="Plato siguiente">→</button></div>
       </div>
+    </section>
+
+    <section class="carta" id="carta">
+      <div class="carta-titulo"><h2>La carta</h2><p>Corta y de temporada. Elige lo que se te antoje y te lo tenemos listo al llegar.</p></div>
+      <form class="filtros" id="filtros"><fieldset><legend class="oculto">Qué parte de la carta ver</legend></fieldset>
+        <label class="verde"><input type="checkbox" name="verde"><span>Sin carne ni pescado</span></label></form>
+      <div id="platos"></div>
+      <p class="carta-pie">Precios en pesos, con impuestos. La propina es voluntaria. Si tienes una alergia, cuéntanos en la reserva.</p>
     </section>
 
     <section class="tour" id="recorrido" aria-label="Recorrido por la finca en 3D">
@@ -92,7 +99,7 @@
       <div class="reservar-lado">
         <h2>Reserva en un minuto</h2>
         <p class="entrada">Elige, revisa el total y envía. Te confirmamos por WhatsApp.</p>
-        <div class="boleta" id="boleta"><div class="boleta-foto" id="boleta-foto"></div><div class="boleta-datos"><strong id="boleta-nombre"></strong><p class="seleccion" id="seleccion" aria-live="polite"></p><p class="boleta-total" id="total"></p></div></div>
+        <div class="boleta" id="boleta"><div class="boleta-foto" id="boleta-foto"></div><div class="boleta-datos"><strong id="boleta-nombre"></strong><p class="seleccion" id="seleccion" aria-live="polite"></p><ul class="comanda" id="comanda"></ul><p class="boleta-total" id="total"></p></div></div>
       </div>
       <form id="formulario" novalidate>
         <fieldset class="tipo"><legend class="oculto">Qué quieres reservar</legend>
@@ -139,6 +146,10 @@
     <button class="abre-menu" type="button" id="cierra-menu">Cerrar</button>
     <nav><a href="#carta">Carta</a><a href="#recorrido">Recorrido 3D</a><a href="#cabanas">Cabañas</a><a href="#planes">Planes</a><a href="#llegar">Horario</a><a href="#reservar">Reservar</a></nav>
   </dialog>
+
+  <div class="cuenta" id="cuenta" hidden><p id="cuenta-texto" aria-live="polite"></p><a class="boton chico" href="#reservar" data-ir="mesa">Reservar con esto</a></div>
+
+  <dialog id="detalle" class="detalle" aria-labelledby="detalle-nombre"></dialog>
 
   <dialog id="listo" aria-labelledby="listo-titulo">
     <h2 id="listo-titulo">Solicitud lista</h2>

@@ -1,5 +1,5 @@
 // Reglas de reserva, sin tocar la pantalla: se prueban solas en test/.
-import { cabanas, horario, negocio } from './datos.js';
+import { cabanas, horario, negocio, platos } from './datos.js';
 
 const dos = (n) => String(n).padStart(2, '0');
 export const aIso = (d) => `${d.getFullYear()}-${dos(d.getMonth() + 1)}-${dos(d.getDate())}`;
@@ -70,6 +70,12 @@ export function abierto(dia, h) {
   return { si: false, texto: `Abrimos el ${DIAS[(dia + n) % 7]} a las ${hora(horario[(dia + n) % 7][0])}` };
 }
 
+/** Suma y nombra lo pedido: `pedido` es una lista de { id, n }. Lo que ya no esté en la carta se ignora. */
+export function cuenta(pedido = []) {
+  const lineas = pedido.flatMap(({ id, n }) => { const p = platos.find((x) => x.id === id); return p && n > 0 ? [{ id, n, nombre: p.nombre, valor: p.precio * n }] : []; });
+  return { lineas, unidades: lineas.reduce((t, l) => t + l.n, 0), valor: lineas.reduce((t, l) => t + l.valor, 0) };
+}
+
 export function mensaje(s) {
   const lineas = [`Hola, ${negocio}. Quiero hacer una reserva.`, ''];
   if (s.tipo === 'cabana') {
@@ -78,6 +84,8 @@ export function mensaje(s) {
     lineas.push(`Cabaña: ${c.nombre}`, `Llegada: ${enPalabras(s.llegada)}`, `Salida: ${enPalabras(s.salida)}`, `Noches: ${n}`, `Personas: ${s.personas}`, `Total: ${pesos(total(c, s.llegada, s.salida))}`);
   } else lineas.push('Mesa en el restaurante', `Día: ${enPalabras(s.dia)}`, `Hora: ${s.hora}`, `Personas: ${s.personas}`);
   if (s.nota) lineas.push(`Nota: ${s.nota}`);
+  const pedido = cuenta(s.platos);
+  if (pedido.unidades) lineas.push('', 'Para ir preparando:', ...pedido.lineas.map((l) => `${l.n} x ${l.nombre}`), `Cuenta estimada: ${pesos(pedido.valor)}`);
   lineas.push('', `A nombre de: ${s.nombre}`);
   if (s.celular) lineas.push(`Celular: ${s.celular}`);
   return lineas.join('\n');

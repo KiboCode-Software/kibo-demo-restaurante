@@ -22,8 +22,16 @@ export function animar() {
   for (const d of $$('dialog')) new MutationObserver(() => (d.open ? lenis?.stop() : lenis?.start())).observe(d, { attributes: true, attributeFilter: ['open'] });
 
   cabeza();
+  mesa(ir, quieto);
   recorrido3d(ir, quieto);
-  platos();
+  // El resumen de lo elegido solo acompaña mientras se mira la comida.
+  const vistas = new Set(), cuenta = $('#cuenta');
+  cuenta.classList.add('guardada');
+  const mira = new IntersectionObserver((es) => { es.forEach((e) => vistas[e.isIntersecting ? 'add' : 'delete'](e.target)); cuenta.classList.toggle('guardada', !vistas.size); }, { rootMargin: '-40% 0px -40% 0px' });
+  for (const z of ['.mesa', '.carta']) mira.observe($(z));
+  // La carta cambia de alto al filtrar: lo que viene después se vuelve a medir.
+  let espera;
+  new ResizeObserver(() => { clearTimeout(espera); espera = setTimeout(() => ScrollTrigger.refresh(), 150); }).observe($('#platos'));
   if (quieto) return;
 
   const mm = gsap.matchMedia();
@@ -63,7 +71,7 @@ export function animar() {
     .set({}, {}, 1);
 
   // Entradas cortas de títulos y renglones.
-  for (const e of $$('.carta-lista h2, .carta-lista .entrada, .grupo, .cabanas-titulo > *, .reservar-lado > *, .reservar form, .llegar > div')) {
+  for (const e of $$('.carta-titulo > *, .grupo, .cabanas-titulo > *, .reservar-lado > *, .reservar form, .llegar > div')) {
     gsap.from(e, { y: 46, opacity: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: e, start: 'top 90%', once: true } });
   }
 
@@ -80,14 +88,13 @@ export function animar() {
     for (const f of $$('.plan-foto img')) gsap.fromTo(f, { xPercent: -9 }, { xPercent: 9, ease: 'none', scrollTrigger: { trigger: f.parentElement, containerAnimation: lado, start: 'left right', end: 'right left', scrub: true } });
   });
 
-  // Inclinación en 3D de la foto del plato y de la boleta.
+  // Inclinación en 3D de la boleta.
   if (matchMedia('(hover: hover)').matches) {
-    for (const [zona, pieza] of [['.carta', '#plato'], ['.reservar', '#boleta']]) {
-      gsap.set(pieza, { transformPerspective: 1100 });
-      const rx = gsap.quickTo(pieza, 'rotationX', { duration: 0.9, ease: 'power3' }), ry = gsap.quickTo(pieza, 'rotationY', { duration: 0.9, ease: 'power3' });
-      $(zona).addEventListener('pointermove', (e) => { const c = $(pieza).getBoundingClientRect(); ry(gsap.utils.clamp(-13, 13, (e.clientX - c.left - c.width / 2) / 48)); rx(gsap.utils.clamp(-10, 10, (e.clientY - c.top - c.height / 2) / -48)); });
-      $(zona).addEventListener('pointerleave', () => { rx(0); ry(0); });
-    }
+    const zona = $('.reservar'), pieza = $('#boleta');
+    gsap.set(pieza, { transformPerspective: 1100 });
+    const rx = gsap.quickTo(pieza, 'rotationX', { duration: 0.9, ease: 'power3' }), ry = gsap.quickTo(pieza, 'rotationY', { duration: 0.9, ease: 'power3' });
+    zona.addEventListener('pointermove', (e) => { const c = pieza.getBoundingClientRect(); ry(gsap.utils.clamp(-13, 13, (e.clientX - c.left - c.width / 2) / 48)); rx(gsap.utils.clamp(-10, 10, (e.clientY - c.top - c.height / 2) / -48)); });
+    zona.addEventListener('pointerleave', () => { rx(0); ry(0); });
   }
   document.fonts.ready.then(() => ScrollTrigger.refresh());
 }
@@ -106,19 +113,56 @@ function cabeza() {
   c.addEventListener('focusin', () => c.classList.remove('fuera'));
 }
 
-/** La foto grande sigue al plato que se señala o que va pasando por el centro. */
-function platos() {
-  const ver = (n) => {
-    const antes = $('#plato .activo'), nueva = $(`#plato [data-plato="${n}"]`);
-    if (antes === nueva) return;
-    $$('#plato .previa').forEach((f) => f.classList.remove('previa'));
-    antes?.classList.replace('activo', 'previa'); nueva.classList.add('activo');
-    $$('#platos li').forEach((l) => l.classList.toggle('visto', l.dataset.ver === n));
+/** Avance por una zona fija, de 0 a `fin`: en cada parada se queda quieto un rato y luego sigue. */
+function porParadas(zona, fin) {
+  const c = zona.getBoundingClientRect(), t = gsap.utils.clamp(0, 1, -c.top / (c.height - innerHeight)) * fin, i = Math.floor(t);
+  return Math.min(i + gsap.utils.clamp(0, 1, (t - i - 0.22) / 0.56), fin);
+}
+/** Se acerca a la meta según el tiempo, no los cuadros: igual en equipos lentos. */
+const acercar = (p, meta, ms) => { const n = p + (meta - p) * (1 - Math.exp(-ms / 105)); return Math.abs(meta - n) < 0.0004 ? meta : n; };
+
+/** Mesa giratoria: primero se ve entera e inclinada, luego la cámara se acerca y pasa plato por plato. */
+function mesa(ir, quieto) {
+  const zona = $('.mesa'), rueda = $('#rueda'), titulo = $('.mesa-titulo'), fichas = $$('#servidos article');
+  const fin = fichas.length, paso = 360 / fin;
+  let u = 1, alto = 0, vertical = false, visible = false, p = 0, ultima = -1, activa = -1, rx = 0, ry = 0, mx = 0, my = 0;
+  const medir = () => {
+    vertical = innerWidth < 861;
+    // `u` es la centésima parte del espacio útil. El plato mide 62u y la mesa gira a 74u del centro.
+    // En celular la mesa ocupa lo que deja libre el texto más largo.
+    alto = innerHeight - 102 - Math.max(...fichas.map((f) => f.offsetHeight));
+    u = vertical ? Math.min(innerWidth * 0.0126, (alto - 20) / 73) : Math.min(innerHeight * 0.01, innerWidth * 0.0062);
+    rueda.style.setProperty('--u', `${u}px`);
+    zona.classList.toggle('vertical', vertical);
+    ultima = -1;
   };
-  for (const l of $$('#platos [data-ver]')) {
-    l.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && ver(l.dataset.ver));
-    new IntersectionObserver(([e]) => e.isIntersecting && ver(l.dataset.ver), { rootMargin: '-46% 0px -46% 0px' }).observe(l);
-  }
+  for (const s of $$('.puesto')) s.style.setProperty('--i', s.dataset.i);
+  const pintar = (ms) => {
+    const meta = porParadas(zona, fin);
+    p = quieto ? Math.round(meta) : acercar(p, meta, ms);
+    rx += (mx - rx) * 0.06; ry += (my - ry) * 0.06;
+    if (p === ultima && Math.abs(mx - rx) + Math.abs(my - ry) < 0.01) return;
+    ultima = p;
+    const k = gsap.utils.clamp(0, 1, p), s = k * k * (3 - 2 * k), g = Math.max(0, p - 1) * paso - (1 - s) * 70;
+    const R = 74 * u, lejos = Math.min(innerWidth * (vertical ? 0.56 : 0.36), innerHeight * 0.55) / (113 * u);
+    const [x, y] = vertical ? [innerWidth / 2, Math.min(alto - 39 * u, innerHeight * 0.33) - R] : [innerWidth * 0.67 + R, innerHeight / 2];
+    const m = gsap.utils.interpolate;
+    rueda.style.transform = `translate3d(${m(innerWidth / 2, x, s)}px, ${m(innerHeight * 0.62, y, s)}px, 0) rotateX(${m(56, 0, s) + rx * s}deg) rotateY(${ry * s}deg) scale(${m(lejos, 1, s)}) rotate(${g}deg)`;
+    rueda.style.setProperty('--g', `${g}deg`);
+    titulo.style.opacity = gsap.utils.clamp(0, 1, 1 - k * 2.6); titulo.style.transform = `translateY(${-k * 90}px)`;
+    const n = p < 0.62 ? -1 : Math.round(p) - 1;
+    if (n !== activa) { fichas[activa]?.classList.remove('activa'); fichas[n]?.classList.add('activa'); activa = n; zona.classList.toggle('servida', n >= 0); }
+  };
+  medir(); pintar(1e4);
+  addEventListener('resize', medir);
+  document.fonts.ready.then(medir);
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(zona);
+  gsap.ticker.add((t, ms) => { if (visible && !document.hidden) pintar(Math.min(ms, 300)); });
+  if (!quieto) zona.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') { my = (e.clientX / innerWidth - 0.5) * 9; mx = (0.5 - e.clientY / innerHeight) * 9; } });
+  $('.mesa-nav').addEventListener('click', (e) => {
+    const d = Number(e.target.closest('[data-girar]')?.dataset.girar);
+    if (d) ir(zona.offsetTop + ((zona.offsetHeight - innerHeight) * gsap.utils.clamp(0, fin, Math.round(porParadas(zona, fin)) + d)) / fin);
+  });
 }
 
 /** Maqueta 3D: el desplazamiento avanza el día y mueve la cámara. */
@@ -126,16 +170,10 @@ function recorrido3d(ir, quieto) {
   const zona = $('.tour'), lienzo = $('#finca'), paradas = $$('#paradas article'), botones = $$('#horas button'), etiquetas = $$('#etiquetas button');
   const cielos = ['.alba', '.dia', '.tarde', '.noche'].map((s) => $(s, zona));
   const fin = paradas.length - 1;
-  // Se detiene un rato en cada parada: media vuelta quieto, media en camino.
-  const avance = () => {
-    const c = zona.getBoundingClientRect(), t = gsap.utils.clamp(0, 1, -c.top / (c.height - innerHeight)) * fin, i = Math.floor(t);
-    return Math.min(i + gsap.utils.clamp(0, 1, (t - i - 0.22) / 0.56), fin);
-  };
   let finca, activa = 0, visible = false, p = 0, ultima = -1;
   const pintar = (seg, ms = 16) => {
-    const meta = quieto ? Math.round(avance()) : avance();
-    p = quieto ? meta : p + (meta - p) * (1 - Math.exp(-ms / 105)); // según el tiempo, no los cuadros: igual en equipos lentos
-    if (Math.abs(meta - p) < 0.0004) p = meta;
+    const meta = porParadas(zona, fin);
+    p = quieto ? Math.round(meta) : acercar(p, meta, ms);
     if (p !== ultima) {
       finca?.fijar(p); ultima = p;
       const peso = [1 - p, 1 - Math.abs(p - 1.5) / 1.5 + 0.5, 1 - Math.abs(p - 3), p - 3].map((n) => gsap.utils.clamp(0, 1, n));

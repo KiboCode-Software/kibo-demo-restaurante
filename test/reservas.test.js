@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { cabanas, carta, recorrido } from '../src/datos.js';
+import { cabanas, platos, recorrido, servidos } from '../src/datos.js';
 import { nuevo } from '../src/memoria.js';
-import { abierto, celular, estaLibre, horasDeMesa, mensaje, noches, ocupadas, pesos, sumar, total } from '../src/reservas.js';
+import { abierto, celular, cuenta, estaLibre, horasDeMesa, mensaje, noches, ocupadas, pesos, sumar, total } from '../src/reservas.js';
 
 const hoy = '2027-01-04'; // lunes
 const vacio = () => ({ inicio: hoy, solicitudes: [], cambios: {} });
@@ -69,7 +69,20 @@ test('los ejemplos no se pisan entre sí ni con los días ocupados', () => {
 test('las fotos y los destinos que nombran los datos existen', async () => {
   const { existsSync } = await import('node:fs');
   const hay = (n) => existsSync(new URL(`../src/fotos/${n}.webp`, import.meta.url)) && existsSync(new URL(`../src/fotos/${n}-m.webp`, import.meta.url));
-  carta.flatMap((g) => g.platos).filter((p) => p.foto).forEach((p) => assert.ok(hay(p.foto), p.foto));
+  platos.forEach((p) => assert.ok(hay(p.id) && platos.some((x) => x.id === p.va && x !== p), p.id));
+  assert.equal(new Set(platos.map((p) => p.id)).size, platos.length);
+  servidos.forEach((id) => assert.ok(hay(`mesa-${id}`) && platos.some((p) => p.id === id), id));
   cabanas.forEach((c) => c.fotos.forEach((_, i) => assert.ok(hay(`${c.id}-${i + 1}`), c.id)));
   recorrido.filter((r) => r.ir && r.ir !== 'mesa').forEach((r) => assert.ok(cabanas.some((c) => c.id === r.ir), r.ir));
+});
+
+test('la cuenta suma lo pedido e ignora lo que no está en la carta', () => {
+  const c = cuenta([{ id: 'trucha', n: 2 }, { id: 'cafe', n: 1 }, { id: 'ya-no-existe', n: 3 }, { id: 'arroz', n: 0 }]);
+  assert.deepEqual([c.unidades, c.valor, c.lineas.length], [3, 110000, 2]);
+  assert.equal(cuenta().unidades, 0);
+});
+test('los platos viajan en el mensaje de la mesa', () => {
+  const mesa = { tipo: 'mesa', dia: '2027-01-07', hora: '1:00 p. m.', personas: 2, nombre: 'Ana', platos: [{ id: 'trucha', n: 2 }] };
+  assert.match(mensaje(mesa), /2 x Trucha al trapiche\nCuenta estimada: \$96\.000/);
+  assert.doesNotMatch(mensaje({ ...mesa, platos: [] }), /Cuenta/);
 });

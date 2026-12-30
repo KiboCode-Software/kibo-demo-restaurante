@@ -13,9 +13,11 @@ npm run build   # versión para publicar, en dist/
 | --- | --- |
 | Textos, precios, horarios y reservas de ejemplo | `src/datos.js` |
 | Reglas de reserva (probadas en `test/`) | `src/reservas.js` |
-| Parallax, transiciones y avance del recorrido | `src/movimiento.js` |
+| Mesa giratoria, parallax, transiciones y avance del recorrido | `src/movimiento.js` |
 | Maqueta 3D: terreno, cabañas, luz y cámara | `src/finca3d.js` |
 | Fotos y sus licencias | `src/fotos/`, `CREDITOS.md` |
+
+Los platos que alguien elige en la carta se guardan con su reserva de mesa y aparecen en el mensaje y en el panel. Para cambiar un plato basta con editar `src/datos.js` y poner su foto en `src/fotos/`; `servidos` dice cuáles van en la mesa giratoria.
 
 La maqueta se descarga solo cuando falta poco para llegar a ella. Si el equipo no tiene WebGL, el recorrido se cuenta con fotos; si la persona pidió menos movimiento, se quitan el parallax y las transiciones.
 

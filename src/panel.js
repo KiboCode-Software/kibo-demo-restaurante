@@ -1,7 +1,7 @@
 import { cabanas } from './datos.js';
 import { calendario, otroMes, primerDia } from './calendario.js';
 import { alCambiar, guardar, leer, reiniciar } from './memoria.js';
-import { aFecha, aIso, enPalabras, estaLibre, noches, ocupadas, pesos, sumar, total } from './reservas.js';
+import { aFecha, aIso, cuenta, enPalabras, estaLibre, noches, ocupadas, pesos, sumar, total } from './reservas.js';
 
 const $ = (id) => document.getElementById(id);
 const hoy = aIso(new Date());
@@ -23,10 +23,12 @@ function tarjeta(s, estado) {
   const datos = c
     ? `Cabaña ${c.nombre}, del ${enPalabras(s.llegada)} al ${enPalabras(s.salida)}.<br>${n === 1 ? '1 noche' : `${n} noches`}, ${pesos(total(c, s.llegada, s.salida))}`
     : `Mesa para el ${enPalabras(s.dia)}, ${s.hora}`;
+  const pedido = cuenta(s.platos);
   const boton = (hace, texto, claro) => `<button type="button" class="boton chico ${claro ? 'claro' : ''}" data-id="${s.id}" data-hace="${hace}">${texto}</button>`;
   const acciones = s.estado === 'nueva' ? `${choca ? '' : boton('confirmada', 'Confirmar')}${boton('rechazada', 'Rechazar', true)}` : s.estado === 'confirmada' ? boton('rechazada', 'Cancelar reserva', true) : '';
   return `<article class="solicitud"><header><h3>${seguro(s.nombre)}</h3><span class="estado ${s.estado}">${s.estado[0].toUpperCase()}${s.estado.slice(1)}</span></header>
     <p>${datos}</p><p>${s.personas === 1 ? '1 persona' : `${s.personas} personas`}${s.celular ? `, <a href="tel:+57${s.celular}">${s.celular}</a>` : ''}${s.ejemplo ? ' (ejemplo)' : ''}</p>
+    ${pedido.unidades ? `<ul class="comanda">${pedido.lineas.map((l) => `<li><b>${l.n}</b> ${l.nombre}</li>`).join('')}</ul><p>Cuenta estimada: ${pesos(pedido.valor)}</p>` : ''}
     ${s.nota ? `<p>Nota: ${seguro(s.nota)}</p>` : ''}${choca ? '<p class="error">Estas fechas ya están ocupadas.</p>' : ''}
     ${acciones ? `<div class="acciones">${acciones}</div>` : ''}</article>`;
 }
