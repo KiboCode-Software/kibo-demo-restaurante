@@ -10,3 +10,5 @@ npm run build   # versión para publicar, en dist/
 ```
 
 Los textos, precios y horarios están en `src/datos.js`. No aparece en Google a propósito (`noindex`).
+
+Publicada en [restaurante.kibocode.lat](https://restaurante.kibocode.lat). Cada cambio que llega a `main` se publica solo en Cloudflare (`wrangler.jsonc`).
