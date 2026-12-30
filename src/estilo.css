@@ -139,6 +139,7 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; background: #d5f0cf; borde
   .carta, .campos, .llegar, .panel main { grid-template-columns: 1fr; }
   #lista-cabanas { grid-template-columns: 1fr; gap: 52px; }
   .lamina { aspect-ratio: 4 / 3; }
+  .sol { display: none; }
   .portada { min-height: min(720px, calc(100svh - 110px)); }
   #cual span { padding: 6px 15px; }
 }
